@@ -43,21 +43,13 @@ class TestTransition:
         driver.find_element(*locators.button_account).click()
         driver.find_element(*locators.link_logo).click()
         assert WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.button_check)))
-       
-
-    def test_transition_in_consrtuctor_on_sauce(self, driver):
+           
+    @pytest.mark.parametrize('button_constructor,h2_constructor', [data.button_constructor, data.h2_constructor])
+    def test_transition_in_consrtuctor_on_filling_and_sauce(self, driver, button_constructor, h2_constructor):
         
         
-        driver.find_element(*locators.button_sauce).click()
-        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located((locators.h2_sauce)))
-
-        
-
-    def test_transition_in_consrtuctor_on_filling(self, driver):
-        
-        
-        driver.find_element(*locators.button_filling).click()
-        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located((locators.h2_filling)))
+        driver.find_element(*button_constructor).click()
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located((h2_constructor)))
 
         
 
@@ -67,6 +59,6 @@ class TestTransition:
         driver.find_element(*locators.button_sauce).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located((locators.h2_sauce)))
         driver.find_element(*locators.button_bread).click()
-        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located((locators.button_bread)))
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located((locators.h2_bread)))
 
         

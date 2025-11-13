@@ -11,8 +11,6 @@ class TestLogout:
 
  
     def test_logout_on_button_exit(self, driver):
-        
-        
         driver.find_element(*locators.button_login_in_acc).click()
         driver.find_element(*locators.email_input).send_keys(data.email_for_login)
         driver.find_element(*locators.password_input).send_keys(data.password_for_login)

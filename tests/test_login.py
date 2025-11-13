@@ -11,8 +11,8 @@ class TestLogin:
 
     def test_login_registration_on_click(self, driver):
         driver.find_element(*locators.button_account).click()
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.registration)))
-        driver.find_element(*locators.registration).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.link_registration)))
+        driver.find_element(*locators.link_registration).click()
         WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.link_login)))
         driver.find_element(*locators.link_login).click()
         driver.find_element(*locators.email_input).send_keys(data.email_for_login)

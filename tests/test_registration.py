@@ -13,8 +13,8 @@ class TestRegistration:
     def test_registration_with_valid_name_email_password(self, driver):
         
         driver.find_element(*locators.button_account).click()
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.registration)))
-        driver.find_element(*locators.registration).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.link_registration)))
+        driver.find_element(*locators.link_registration).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located((locators.name_input)))
         driver.find_element(*locators.name_input).send_keys(helpers.random_name())
         driver.find_element(*locators.email_input_reg).send_keys(helpers.random_email())
@@ -26,8 +26,8 @@ class TestRegistration:
     def test_registration_with_zero_name(self, driver):
         
         driver.find_element(*locators.button_account).click()
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.registration)))
-        driver.find_element(*locators.registration).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.link_registration)))
+        driver.find_element(*locators.link_registration).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located((locators.name_input)))
         driver.find_element(*locators.name_input).send_keys('')
         driver.find_element(*locators.email_input_reg).send_keys(helpers.random_email())
@@ -41,8 +41,8 @@ class TestRegistration:
     def test_registration_with_invalid_email(self, driver, email):
         
         driver.find_element(*locators.button_account).click()
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.registration)))
-        driver.find_element(*locators.registration).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.link_registration)))
+        driver.find_element(*locators.link_registration).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located((locators.name_input)))
         driver.find_element(*locators.name_input).send_keys(helpers.random_name())
         driver.find_element(*locators.email_input_reg).send_keys(email)
@@ -55,8 +55,8 @@ class TestRegistration:
     def test_registration_with_valid_leght_password(self, driver, password):
         
         driver.find_element(*locators.button_account).click()
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.registration)))
-        driver.find_element(*locators.registration).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.link_registration)))
+        driver.find_element(*locators.link_registration).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located((locators.name_input)))
         driver.find_element(*locators.name_input).send_keys(helpers.random_name())
         driver.find_element(*locators.email_input_reg).send_keys(helpers.random_email())
@@ -69,8 +69,8 @@ class TestRegistration:
     def test_registration_with_invalid_leght_password(self, driver, password):
         
         driver.find_element(*locators.button_account).click()
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.registration)))
-        driver.find_element(*locators.registration).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable((locators.link_registration)))
+        driver.find_element(*locators.link_registration).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located((locators.name_input)))
         driver.find_element(*locators.name_input).click()
         driver.find_element(*locators.name_input).send_keys(helpers.random_name())
